@@ -3,7 +3,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <netinet/ip.h>
-#include <arpa/inet.h> 
+#include <arpa/inet.h>
+#include <sys/select.h>
 
 int		count = 0, max_fd = 0;
 int		ids[65536];
@@ -138,7 +139,7 @@ int		main(int ac, char **av)
 	bzero(&servaddr, sizeof(servaddr));
 
 	servaddr.sin_family = AF_INET;
-	servaddr.sin_addr.s_addr = inet_addr("127.0.0.1");
+	servaddr.sin_addr.s_addr = htonl(2130706433);
 	servaddr.sin_port = htons(atoi(av[1])); // replace 8080
 
 	if (bind(sockfd, (const struct sockaddr *)&servaddr, sizeof(servaddr)))
